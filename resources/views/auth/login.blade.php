@@ -57,7 +57,7 @@
             <span style="height:60px;display:flex;align-items:center;justify-content:center;color:#198754;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box-icon lucide-box"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
             </span>
-            <div class="login-title">Gudang PT PUAS</div>
+            <div class="login-title">PUAS Inventory</div>
         </div>
         <form method="POST" action="{{ url('/login') }}" autocomplete="off">
             @csrf

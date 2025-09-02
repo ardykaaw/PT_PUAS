@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'gudang_id',
     ];
 
     /**
@@ -44,5 +46,29 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Get the gudang that owns the user.
+     */
+    public function gudang()
+    {
+        return $this->belongsTo(Gudang::class);
+    }
+
+    /**
+     * Check if user is admin/bos
+     */
+    public function isAdmin()
+    {
+        return $this->role === 'bos';
+    }
+
+    /**
+     * Check if user is employee/karyawan
+     */
+    public function isEmployee()
+    {
+        return $this->role === 'karyawan';
     }
 }

@@ -14,13 +14,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Pastikan ada minimal 1 gudang
-        DB::table('gudangs')->insertOrIgnore([
-            'id' => 1,
-            'nama' => 'Gudang Utama',
-            'lokasi' => 'Jakarta',
-            'created_at' => now(),
-            'updated_at' => now(),
+        // Jalankan seeder gudang, produk, dan user
+        $this->call([
+            GudangSeeder::class,
+            ProdukSeeder::class,
+            UserSeeder::class,
         ]);
 
         // User bos (admin)
@@ -34,7 +32,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // User karyawan
-        User::updateOrCreate([
+        \App\Models\User::updateOrCreate([
             'email' => 'user@user.com',
         ], [
             'name' => 'User Karyawan',

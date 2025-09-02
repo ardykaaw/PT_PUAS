@@ -10,14 +10,16 @@ return new class extends Migration
     {
         Schema::create('produks', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('kode_produk')->unique();
             $table->string('nama');
             $table->unsignedBigInteger('kategori_id');
-            $table->decimal('harga_modal', 15, 2);
-            $table->decimal('harga_jual', 15, 2);
+            $table->string('kemasan')->nullable();
+            $table->string('isi_per_kemasan', 20)->nullable();
+            $table->string('satuan')->nullable();
+            
+            
             $table->timestamps();
 
-            $table->index('kode_produk');
+            
             $table->index('kategori_id');
             $table->foreign('kategori_id')->references('id')->on('kategoris')->onDelete('cascade');
         });
